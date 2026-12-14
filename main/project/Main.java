@@ -7,14 +7,13 @@ class Main {
 
   void init(){
 
-    //First use a simple string with a z in it
-    System.out.println("Enter message")
+    //First use a simple string with a z in ith
+    print("Enter message:");
     String msg = Input.readString();
-
     String encodedMsg = encode(msg);
-    
-    System.out.println("Original msg: "+msg);
-    System.out.println("Encoded msg: "+encodedMsg);
+
+    print("Original msg: "+msg);
+    print("Encoded msg: "+encodedMsg);
 
     // now read a file encode and save file
     msg = Input.readFile("Original.txt");
@@ -31,26 +30,54 @@ class Main {
     
   }
 
-   String encode(String txt){
+String encode(String txt){
     String bld="";
     int ascii;
     char ch='\0';
+
     for(int x=0; x<=txt.length()-1;x++){
       ch=txt.charAt(x);
       ascii=(int)ch;
+
+      // Numbers
       if (ascii == 96){
-        ascii == 50;
+        ascii = 50;
       }
-      if (ascii >= 49 && ascii <= 55){
+      else if (ascii >= 49 && ascii <= 55){
         ascii += 2;
       }
+      else if (ascii == 56){
+        ascii = 48;
+      }
+      else if (ascii == 57){
+        ascii = 45;
+      }
+      else if (ascii == 48){
+        ascii = 61;
+      }
+
+      // Lowercase letters
+      else if (ascii >= 113 && ascii <= 121){
+        ascii += 2;
+      }
+      else if (ascii == 122){
+        ascii = 91;
+      }
+
+      // Uppercase letters
+      else if (ascii >= 81 && ascii <= 89){
+        ascii += 2;
+      }
+      else if (ascii == 90){
+        ascii = 123;
+      }
+
       bld+= (char)ascii;
     }
-     
-    return bld;
-  }
 
-  
+    return bld;
+}
+
   String decode(String txt){
     String bld="";
     int ascii;
