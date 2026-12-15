@@ -2,8 +2,6 @@ class Main {
   public static void main(String[] args) {
     (new Main()).init();
   }
-  void print(Object o){ System.out.println(o);}
-  void printt(Object o){ System.out.print(o);}
 
   void init(){
 
@@ -21,12 +19,9 @@ class Main {
     Input.writeFile("Encode.txt",encodedMsg);
 
     // now decode the encode message
-
     encodedMsg = Input.readFile("Encode.txt");
     String decodedMsg = decode(encodedMsg);
     Input.writeFile("Decoded.txt",decodedMsg);
-    
-    
     
   }
 
@@ -39,7 +34,6 @@ String encode(String txt){
       ch=txt.charAt(x);
       ascii=(int)ch;
 
-      // Numbers
       if (ascii == 96){
         ascii = 50;
       }
@@ -55,22 +49,13 @@ String encode(String txt){
       else if (ascii == 48){
         ascii = 61;
       }
-
-      // Lowercase letters
-      else if (ascii >= 113 && ascii <= 121){
-        ascii += 2;
+      else if (ascii == 45){
+        ascii = 96;
       }
-      else if (ascii == 122){
-        ascii = 91;
+      else if (ascii == 61){
+        ascii = 49;
       }
-
-      // Uppercase letters
-      else if (ascii >= 81 && ascii <= 89){
-        ascii += 2;
-      }
-      else if (ascii == 90){
-        ascii = 123;
-      }
+      else if (ascii ==)
 
       bld+= (char)ascii;
     }
@@ -103,6 +88,6 @@ String encode(String txt){
   int randInt(int lower, int upper){
     int range = upper - lower;
     return (int)(Math.random()*range+lower);
-  }
+  
 
-}
+} 
